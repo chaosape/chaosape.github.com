@@ -14,6 +14,19 @@ chaosape@chaosape.com
 
 * * *
 
+# *Summary*
+{: style="text-align: center"}
+
+* * *
+
+Applied scientist who uses formal methods to build and verify cloud networking
+systems. Named inventor on eight granted US patents. Builds production network
+reachability analysis behind public AWS services and formally verifies data-plane
+and control-plane networking code with Verus, Lean 4, CBMC, TLA+, and differential
+testing.
+
+* * *
+
 # *Professional*
 {: style="text-align: center"}
 
@@ -24,14 +37,97 @@ chaosape@chaosape.com
 | **Title**  | Applied Scientist |
 | **Time Frame**  | 2019 --- Present |
 
-*VPC Reachability Analyzer / Inspector (2019-Present)*
+*Formal Verification of Networking Systems (2026)*
 {: style="text-align: center"}
 
-> Significant contributor in internal AWS service relied on by 
-[VPC Reachability Analyzer](https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html) 
-and [Inspector](https://aws.amazon.com/inspector/) that applies formal
-methods to network configurations to answer questions about reachability 
-between network resources. 
+> Led formal verification across ten AWS networking data-plane and control-plane
+systems using CBMC, Verus, Lean 4, differential testing, and coverage-guided
+fuzzing. The work uncovered defects in three production systems that prior testing
+had missed, including a stack buffer overflow in a packet parser; the defects were
+mitigated by the owning teams.
+
+> Developed verified Rust networking components, including a route compiler and a
+BGP-4 daemon. Formal specifications exposed latent ordering bugs, while
+structure-aware differential testing found 24 remotely reachable bugs in an
+open-source BGP library. A verified BGP conformance oracle subsequently found 524
+crashing inputs in another implementation.
+
+> Built verified reference models for firewall steering and DHCP using Lean 4 and
+Verus. These models found security issues before launch and about 20 protocol
+conformance bugs. Also contributed two bug fixes upstream to CBMC and developed
+reusable verified libraries and conformance harnesses.
+
+*AI-Generated Code Backed by Formal Specifications (2026)*
+{: style="text-align: center"}
+
+> Demonstrated a formal specification-driven AI development methodology in which
+humans review the specification while AI generates executable Rust code and
+Verus-checked proofs. In a controlled study, this approach handled edge cases and
+malformed inputs more reliably than a direct AI-generated port. AI later improved
+performance by more than four times while the proof established that behavior was
+preserved.
+
+> Applied the methodology across multiple projects and wrote an organization-level
+position paper advocating proof-gated AI development.
+
+*Network Reachability Analysis (2019-2025)*
+{: style="text-align: center"}
+
+> Extended the SAT-based engine behind
+[VPC Reachability Analyzer](https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html),
+Network Access Analyzer, and [Amazon Inspector](https://aws.amazon.com/inspector/).
+Modeled major VPC networking resources and developed explanations that tell users
+why traffic is blocked.
+
+> Designed cross-account reachability analysis, including its query semantics, API,
+capacity model, consent model, and an on-demand fixed-point algorithm that limits
+data collection to accounts on reachable paths. Verified snapshot-completion logic
+with TLA+ and led the architecture decision to isolate orchestration while reusing
+the solver unchanged to protect soundness.
+
+> Delivered the engine into AWS Support tooling, diagnosed and mitigated a
+production soundness defect, and built differential regression testing against an
+independent network simulator. Performance work reduced per-test runtime by 160 ms
+and peak memory by 80 MB.
+
+*AWS Cloud WAN Policy and Verification (2021-2025)*
+{: style="text-align: center"}
+
+> Designed the compiler front end for the AWS Cloud WAN policy language, including
+a JSON Schema and static analyses with more than 20 structured error codes. Built
+the runtime that associates attachments with segments and helped settle the
+language's semantics; both the compiler and runtime shipped for private beta and
+general availability.
+
+> Led the design of a monitor that checks deployed global networks against their
+declared policies, drove API agreement across teams, and built policy-to-graph
+extraction. Also extended reachability analysis to additional attachment types and
+advised development of Cloud WAN support in the Terraform AWS provider.
+
+*Generative AI (2023)*
+{: style="text-align: center"}
+
+> Co-built the backend of a conversational network-troubleshooting assistant,
+including LLM orchestration, asynchronous messaging, conversation state, customer
+data redaction, and pre-launch integration testing.
+
+*Operational Excellence (2019-2026)*
+{: style="text-align: center"}
+
+> Improved service reliability through tenant-isolation and authorization canaries,
+certificate monitoring, standardized deployment pipelines, automatic rollback, and
+on-call triage automation. Defined a defect-triage process that distinguishes
+soundness issues from precision issues.
+
+> Led migrations to JDK 17, AWS SDK v2, Amazon Linux 2, Graviton fleets, and newer
+Python runtimes.
+
+*Leadership and Mentoring*
+{: style="text-align: center"}
+
+> Conducted at least 38 interviews as of 2022. Onboarded and developed four
+> scientists, mentored research interns, and served as Amazon research liaison to a
+> university PhD fellow.
 
 ## Rockwell Collins
 
@@ -207,12 +303,37 @@ detection of overruns. Buffer overruns were detected using
 
 * * *
 
+# *Patents*
+{: style="text-align: center"}
+
+* * *
+
++ US 12,732,435: *Network Configuration Analysis and Verification* (2026).
+  First-named inventor.
++ US 12,348,571: *Network Configuration Analysis and Management* (2025).
++ US 12,335,149: *Least Privilege Network Access Controls Advisor* (2025).
++ US 12,021,902: *Network Configuration Analysis and Management* (2024).
++ US 11,936,558: *Dynamic Evaluation and Implementation of Network Mutations*
+  (2024).
++ US 11,743,122: *Network Change Verification Based on Observed Network Flows*
+  (2023).
++ US 11,245,614: *Managing Network Configuration Through Network Path Analysis*
+  (2022).
++ US 11,206,175: *Path Analysis Service for Identifying Network Configuration
+  Settings that Block Paths in Virtual Private Clouds* (2021).
+
+* * *
+
 # *Publications*
 {: style="text-align: center"}
 
 * * *
 
 + Sam Bayless, John Backes, Dan DaCosta, Benjamin F. Jones, Nate Launchbury, Patrick Trentin, Kelsey Jewell, Sagar Joshi, Michael Q. Zeng, Nandita Mathews. [Debugging network reachability with blocked paths](https://www.amazon.science/publications/debugging-network-reachability-with-blocked-paths). CAV 2021.
+
++ Darren Cofer, John Backes, Andrew Gacek, Dan DaCosta, et al.
+*Secure Mathematically-Assured Composition of Control Models*.
+Rockwell Collins technical report, 2017.
 
 
 + Dan DaCosta. [Towards Reasoning About Properties of Imperative
@@ -228,6 +349,16 @@ Science from Drexel University.
 In the IEEE Proceedings of the 2003 International Conference on
 Software Maintenance (ICSM'03), Amsterdam, The Netherlands,
 September, 2003.
+
+* * *
+
+# *Technical Articles*
+{: style="text-align: center"}
+
+* * *
+
++ Dan DaCosta. [Using mathematics to validate network configurations](https://www.amazon.science/blog/using-mathematics-to-validate-network-configurations).
+Amazon Science, November 11, 2026.
 
 * * *
 
@@ -261,6 +392,8 @@ Adaptive and Resilient Computing Security (ARCS), November 3rd and
 
 * * *
 
-| **Programming Languages** | OCaml, Python, C, Java, Prolog, C++ |
-| **Verification Tools** | Isabelle, AutoCorres, Abella, jkind, Coq |
-| **General Development Tools** | Emacs, GDB, Valgrind, Eclipse, Vim, Xtext, SQLite  |
+| **Formal Methods** | Verus, Lean 4, CBMC, TLA+/PlusCal, SAT/SMT, differential and coverage-guided fuzzing, Loom, Isabelle, AutoCorres, Abella, jkind, Coq |
+| **Programming Languages** | Rust, Java, Scala, Python, C, OCaml, Prolog, C++ |
+| **Networking** | BGP, DHCP, VPC networking, load balancing, WAN policy |
+| **AWS** | Lambda, DynamoDB, SQS, ECS/Fargate, CloudFormation/CDK |
+| **Development Tools** | Emacs, GDB, Valgrind, Eclipse, Vim, Xtext, SQLite |
