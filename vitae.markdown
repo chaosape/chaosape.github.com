@@ -42,33 +42,24 @@ testing.
 
 > Led formal verification across ten AWS networking data-plane and control-plane
 systems using CBMC, Verus, Lean 4, differential testing, and coverage-guided
-fuzzing. The work uncovered defects in three production systems that prior testing
-had missed, including a stack buffer overflow in a packet parser; the defects were
-mitigated by the owning teams.
+fuzzing.
 
 > Developed verified Rust networking components, including a route compiler and a
 BGP-4 daemon. Formal specifications exposed latent ordering bugs, while
-structure-aware differential testing found 24 remotely reachable bugs in an
-open-source BGP library. A verified BGP conformance oracle subsequently found 524
-crashing inputs in another implementation.
+structure-aware differential testing found remotely reachable bugs in an
+open-source BGP library.
 
 > Built verified reference models for firewall steering and DHCP using Lean 4 and
-Verus. These models found security issues before launch and about 20 protocol
-conformance bugs. Also contributed two bug fixes upstream to CBMC and developed
-reusable verified libraries and conformance harnesses.
+Verus. These models found security issues before launch and protocol conformance
+bugs.
 
 *AI-Generated Code Backed by Formal Specifications (2026)*
 {: style="text-align: center"}
 
 > Demonstrated a formal specification-driven AI development methodology in which
 humans review the specification while AI generates executable Rust code and
-Verus-checked proofs. In a controlled study, this approach handled edge cases and
-malformed inputs more reliably than a direct AI-generated port. AI later improved
-performance by more than four times while the proof established that behavior was
-preserved.
-
-> Applied the methodology across multiple projects and wrote an organization-level
-position paper advocating proof-gated AI development.
+Verus-checked proofs. Applied the methodology across multiple projects and wrote
+an organization-level position paper advocating proof-gated AI development.
 
 *Network Reachability Analysis (2019-2025)*
 {: style="text-align: center"}
@@ -82,27 +73,19 @@ why traffic is blocked.
 > Designed cross-account reachability analysis, including its query semantics, API,
 capacity model, consent model, and an on-demand fixed-point algorithm that limits
 data collection to accounts on reachable paths. Verified snapshot-completion logic
-with TLA+ and led the architecture decision to isolate orchestration while reusing
-the solver unchanged to protect soundness.
-
-> Delivered the engine into AWS Support tooling, diagnosed and mitigated a
-production soundness defect, and built differential regression testing against an
-independent network simulator. Performance work reduced per-test runtime by 160 ms
-and peak memory by 80 MB.
+with TLA+.
 
 *AWS Cloud WAN Policy and Verification (2021-2025)*
 {: style="text-align: center"}
 
 > Designed the compiler front end for the AWS Cloud WAN policy language, including
-a JSON Schema and static analyses with more than 20 structured error codes. Built
+a JSON Schema and static analyses. Built
 the runtime that associates attachments with segments and helped settle the
 language's semantics; both the compiler and runtime shipped for private beta and
 general availability.
 
 > Led the design of a monitor that checks deployed global networks against their
-declared policies, drove API agreement across teams, and built policy-to-graph
-extraction. Also extended reachability analysis to additional attachment types and
-advised development of Cloud WAN support in the Terraform AWS provider.
+declared policies.
 
 *Generative AI (2023)*
 {: style="text-align: center"}
@@ -114,18 +97,14 @@ data redaction, and pre-launch integration testing.
 *Operational Excellence (2019-2026)*
 {: style="text-align: center"}
 
-> Improved service reliability through tenant-isolation and authorization canaries,
-certificate monitoring, standardized deployment pipelines, automatic rollback, and
-on-call triage automation. Defined a defect-triage process that distinguishes
-soundness issues from precision issues.
-
-> Led migrations to JDK 17, AWS SDK v2, Amazon Linux 2, Graviton fleets, and newer
-Python runtimes.
+> Improved service reliability through automated monitoring, deployment safeguards,
+on-call tooling, and platform modernization. Defined a defect-triage process that
+distinguishes soundness issues from precision issues.
 
 *Leadership and Mentoring*
 {: style="text-align: center"}
 
-> Conducted at least 38 interviews as of 2022. Onboarded and developed four
+> Conducted 62 interviews through 2026. Onboarded and developed four
 > scientists, mentored research interns, and served as Amazon research liaison to a
 > university PhD fellow.
 
