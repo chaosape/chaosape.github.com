@@ -1,0 +1,94 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dan DaCosta | Vitae</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f4f5f6;
+      color: #222;
+      font: 0.95rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .print-controls {
+      box-sizing: border-box;
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .print-controls a { color: #234d75; }
+    button {
+      border: 0;
+      border-radius: 0.3rem;
+      padding: 0.5rem 0.8rem;
+      background: #234d75;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    main {
+      box-sizing: border-box;
+      max-width: 54rem;
+      margin: 0 auto 2rem;
+      padding: 2.5rem clamp(1rem, 6vw, 4rem);
+      background: white;
+    }
+    main > p:first-child {
+      margin: 0;
+      font-size: 2em;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    main > p:nth-child(2) { margin: 0.3em 0 1.5em; }
+    main hr { display: none; }
+    main h1 {
+      margin: 1.5em 0 0.65em;
+      padding-bottom: 0.25em;
+      border-bottom: 1px solid #a6adb4;
+      font-size: 1.25em;
+      text-align: left !important;
+    }
+    main h1 em { font-style: normal; }
+    main h2, main h3, main h4 { margin: 1.15em 0 0.25em; font-size: 1.05em; }
+    main p, main ul, main ol { margin: 0.4em 0 0.65em; }
+    main p[style]:nth-child(n+3) { text-align: left !important; }
+    main p[style]:nth-child(n+3) > em:only-child { font-weight: 600; }
+    main li + li { margin-top: 0.35em; }
+    table { border-collapse: collapse; }
+    th, td { padding: 0.08em 0.6em 0.08em 0; text-align: left; vertical-align: top; }
+    blockquote { margin: 0; }
+    @page { margin: 0.65in; }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; line-height: 1.35; }
+      main { max-width: none; margin: 0; padding: 0; }
+      .print-controls { display: none; }
+      h1, h2, h3, h4, main p[style] { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-controls">
+    <a href="{{ '/vitae.html' | relative_url }}">Back to vitae</a>
+    <button type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+  <main>
+    {% capture vitae %}{% include vitae.md printable=true %}{% endcapture %}
+    {% assign sections = vitae | markdownify | replace: '</a>', '' | split: '<a ' %}
+    {{ sections.first }}
+    {%- for section in sections offset:1 -%}
+      {%- assign attributes = section | split: '>' | first | append: '>' -%}
+      {{- section | remove_first: attributes -}}
+    {%- endfor %}
+  </main>
+</body>
+</html>
